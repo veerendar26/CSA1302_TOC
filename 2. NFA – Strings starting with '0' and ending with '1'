@@ -1,0 +1,37 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char s[100];
+    int n, q0 = 0, q1 = 0, i;
+
+    printf("Enter string: ");
+    scanf("%s", s);
+
+    n = strlen(s);
+
+    if (n > 0 && s[0] == '0') {
+        q0 = 1;
+
+        for (i = 1; i < n; i++) {
+            int next = 0;
+
+            if (q0) {
+                next = 1;
+                if (s[i] == '1')
+                    q1 = 1;
+            }
+
+            q0 = next;
+            if (i != n-1)
+                q1 = 0;
+        }
+    }
+
+    if (n >= 2 && s[0] == '0' && s[n-1] == '1')
+        printf("Accepted");
+    else
+        printf("Rejected");
+
+    return 0;
+}
